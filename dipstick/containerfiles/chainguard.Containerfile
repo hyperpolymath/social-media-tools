@@ -2,7 +2,7 @@
 ARG LOCAL_REPOS=/var$REPOS_DIR
 
 ##### Stage: Collector (Rust) #####
-FROM cgr.dev/chainguard/wolfi-base:3.20 as collector-builder
+FROM cgr.dev/chainguard/wolfi-base:latest as collector-builder
 RUN apk add --no-cache bash build-base curl git openssl-dev pkgconf
 RUN curl https://sh.rustup.rs -sSf | sh -s -- -y
 ENV PATH="/root/.cargo/bin:${PATH}"
@@ -34,21 +34,21 @@ COPY services/scraper-julia/ .
 RUN julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.precompile();'
 
 ##### Stage: Ada TUI #####
-FROM cgr.dev/chainguard/wolfi-base:3.20 as ada-builder
+FROM cgr.dev/chainguard/wolfi-base:latest as ada-builder
 RUN apk add --no-cache gnat gnatls
 WORKDIR /tui
 COPY services/tui-ada/ .
 RUN gnatmake src/nuj_tui.adb -b
 
 ##### Stage: Infra Assets #####
-FROM cgr.dev/chainguard/wolfi-base:3.20 as infra-builder
+FROM cgr.dev/chainguard/wolfi-base:latest as infra-builder
 WORKDIR /infra
 COPY services/xtdb-temporal/ /infra/xtdb/
 COPY infrastructure/database/ /infra/database/
 COPY services/pestle-observatory/ /infra/pestle/
 
 ##### Stage: Selur/Svalinn/Vörðr Tooling #####
-FROM cgr.dev/chainguard/wolfi-base:3.20 as admin-cli-builder
+FROM cgr.dev/chainguard/wolfi-base:latest as admin-cli-builder
 ARG LOCAL_REPOS=/var$REPOS_DIR
 RUN apk add --no-cache bash curl git build-base pkgconf openssl
 RUN curl https://sh.rustup.rs -sSf | sh -s -- -y
@@ -70,7 +70,7 @@ RUN --mount=type=bind,source=${LOCAL_REPOS}/svalinn,target=/workspace/svalinn \
     /root/.deno/bin/deno cache /workspace/svalinn/src/main.ts && cp -r /workspace/svalinn /admin/svalinn
 
 ##### Final Stage #####
-FROM cgr.dev/chainguard/wolfi-base:3.20
+FROM cgr.dev/chainguard/wolfi-base:latest
 RUN apk add --no-cache bash libgcc libstdc++ openssl ca-certificates
 LABEL org.opencontainers.image.title="Social Media Ethics Monitor"
 LABEL org.opencontainers.image.licenses="MPL-2.0-or-later"

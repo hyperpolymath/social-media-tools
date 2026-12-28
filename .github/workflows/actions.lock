@@ -17,7 +17,7 @@ workflows:
         - 'github/codeql-action@v4.38.3'
     '.github/workflows/dogfood-gate.yml':
         - 'actions/checkout@v7.0.1'
-        - 'hyperpolymath/a2ml-validate-action@59145c7d1039fa3059b3ecacdb50ee23d7505898'
+        - 'hyperpolymath/deed-validate-action@5fcc26ceecea5fbe68c492c14abbe001af4b3433'
         - 'hyperpolymath/k9-validate-action@2d96f43c538964b097d159ed3a56ba5b5ceca227'
     '.github/workflows/governance.yml': []
     '.github/workflows/hypatia-scan.yml': []
@@ -92,11 +92,6 @@ dependencies:
         commit: 'sha1-0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d'
         owner_id: 75048950
         repo_id: 623796603
-    'hyperpolymath/a2ml-validate-action@59145c7d1039fa3059b3ecacdb50ee23d7505898':
-        ref: '59145c7d1039fa3059b3ecacdb50ee23d7505898'
-        commit: 'sha1-59145c7d1039fa3059b3ecacdb50ee23d7505898'
-        owner_id: 6759885
-        repo_id: 1352485172
     'hyperpolymath/cicd-suite@main':
         ref: 'main'
         commit: 'sha1-3b4afafa969103279ee580572626a175ec9dc0d0'
@@ -110,6 +105,11 @@ dependencies:
         commit: 'sha1-f9d999b60cb5f383679ea19912bcdc49c944973a'
         owner_id: 6759885
         repo_id: 1275649586
+    'hyperpolymath/deed-validate-action@5fcc26ceecea5fbe68c492c14abbe001af4b3433':
+        ref: 'main'
+        commit: 'sha1-5fcc26ceecea5fbe68c492c14abbe001af4b3433'
+        owner_id: 6759885
+        repo_id: 1349026664
     'hyperpolymath/k9-ecosystem@2155aa26a21758f2ba119f61bc7e0e1981c106fb':
         ref: 'main'
         commit: 'sha1-2155aa26a21758f2ba119f61bc7e0e1981c106fb'

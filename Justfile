@@ -52,17 +52,13 @@ info:
 # BUILD & COMPILE
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Build the project (debug mode)
+# Placeholder: no single root build (monorepo — build dipstick/ or polygraph/)
 build *args:
-    @echo "Building {{project}} (debug)..."
-    # TODO: Replace with your build command
-    @echo "Build complete"
+    @echo "SKIPPED: no root build configured; nothing was built. See dipstick/Justfile and polygraph/Justfile."
 
-# Build in release mode with optimizations
+# Placeholder: no single root release build (monorepo)
 build-release *args:
-    @echo "Building {{project}} (release)..."
-    # TODO: Replace with your release build command
-    @echo "Release build complete"
+    @echo "SKIPPED: no root release build configured; nothing was built."
 
 # Build and watch for changes (requires entr or similar)
 build-watch:
@@ -82,11 +78,9 @@ clean-all: clean
 # TEST & QUALITY
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Run all tests
+# Placeholder: no root test suite wired up (monorepo — test per component)
 test *args:
-    @echo "Running tests..."
-    # TODO: Replace with your test command
-    @echo "Tests passed!"
+    @echo "SKIPPED: no root tests configured; nothing was tested. See dipstick/Justfile (just test) and polygraph/Justfile (just test)."
 
 # Run tests with verbose output
 test-verbose:
@@ -100,7 +94,7 @@ test-smoke:
 
 # Run all quality checks
 quality: fmt-check lint test
-    @echo "All quality checks passed!"
+    @echo "NOTE: root fmt-check/lint/test are placeholders (see above); no quality gate ran at the root."
 
 # Fix all auto-fixable issues [reversible: git checkout]
 fix: fmt
@@ -110,49 +104,41 @@ fix: fmt
 # LINT & FORMAT
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Format all source files [reversible: git checkout]
+# Placeholder: no root formatter wired up
 fmt:
-    @echo "Formatting source files..."
-    # TODO: Replace with your formatter
+    @echo "SKIPPED: no root formatter configured; nothing was formatted."
 
-# Check formatting without changes
+# Placeholder: no root format check wired up
 fmt-check:
-    @echo "Checking formatting..."
-    # TODO: Replace with your format check
+    @echo "SKIPPED: no root format check configured; nothing was checked."
 
-# Run linter
+# Placeholder: no root linter wired up
 lint:
-    @echo "Linting source files..."
-    # TODO: Replace with your linter
+    @echo "SKIPPED: no root linter configured; nothing was linted."
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # RUN & EXECUTE
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Run the application
-run *args: build
-    # TODO: Replace with your run command
-    echo "Run not configured yet"
+# No single root run: this is a monorepo (dipstick + polygraph)
+run *args:
+    @echo "No single root run exists. Start a component instead: cd dipstick && just dev, or cd polygraph && just run-backend (see README.adoc)."
 
-# Run with verbose output
-run-verbose *args: build
-    # TODO: Replace with verbose run command
-    echo "Run not configured yet"
+# No single root run (see `run`)
+run-verbose *args:
+    @echo "No single root run exists. See: cd dipstick && just, or cd polygraph && just."
 
-# Install to user path
-install: build-release
-    @echo "Installing {{project}}..."
-    # TODO: Replace with your install command
+# Placeholder: nothing to install at the root (monorepo)
+install:
+    @echo "SKIPPED: no root install configured; nothing was installed."
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # DEPENDENCIES
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Install/check all dependencies
+# Placeholder: dependencies are per component, not checked at the root
 deps:
-    @echo "Checking dependencies..."
-    # TODO: Replace with your dependency check
-    @echo "All dependencies satisfied"
+    @echo "SKIPPED: root dependency check not configured; prerequisites are listed in README.adoc."
 
 # Audit dependencies for vulnerabilities
 deps-audit:

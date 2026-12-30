@@ -146,6 +146,25 @@ Neither component currently integrates with link:https://github.com/hyperpolymat
 
 Conversion requires migrating React/LiveView components to PanLL's panel architecture (ReScript-native).
 
+== Prerequisites
+
+There is no single root `just setup` or `just run`: this is a monorepo
+of two components (Dipstick and Polygraph), each with its own Justfile
+and toolchain. The root Justfile's build/test/fmt/lint/run recipes are
+placeholders that say so and do nothing. Depending on the component and
+service you work on, you will need some of:
+
+* **just** — task runner (root and per-component recipes).
+* **Podman** — container stack (`podman compose`, see below).
+* **Rust / cargo** — Dipstick collector and Polygraph backend.
+* **Deno** — Dipstick analyzer/publisher/agent services and Polygraph
+  frontend tooling. (The existing ReScript surfaces also need their
+  current Node/npm-based tooling; no new ReScript work is proposed.)
+* **Elixir** — Dipstick dashboard and Polygraph Elixir services.
+
+Start per component: `cd dipstick && just` or `cd polygraph && just`
+(see Usage below).
+
 == Container Stack
 
 All services use link:https://www.chainguard.dev/[Chainguard] base images with Podman orchestration.

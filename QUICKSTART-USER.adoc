@@ -41,13 +41,19 @@ Or the container stack from the README:
 
 == Self-diagnostic
 
+These are root recipes, so return to the repository root first (the
+component block above leaves you in `polygraph/`):
+
 [source,bash]
 ----
+cd ..          # back to the repository root, if you are in polygraph/
 just doctor   # checks just/git are present
 just heal     # permission tidy-up
 ----
 
 == Get help
+
+Root recipes again, so run these from the repository root:
 
 * **Guided tour**: `just tour`
 * **Report a problem**: `just help-me`
